@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://prasetiawan-app.github.io/karang-taruna-rw02/sitemap.xml
