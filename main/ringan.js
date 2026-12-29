@@ -1,0 +1,40 @@
+// Mode ringan untuk HP: bahan tiap benda ditukar kembaran sederhana (satu matahari, lampu dihitung murah), tanpa mengubah dunianya.
+import * as T from 'three';
+export const RU = { lm: { value: 0 }, L6: null, kab: { value: new T.Color() }, kd: { value: .01 }, ex: { value: 1.2 }, bp: { value: new T.Vector4(0, 0, 0, 0) }, bd: { value: new T.Vector3(0, 0, 1) }, ap: { value: new T.Vector4(0, 0, 0, 0) }, nm: { value: 0 }, wt: null, gen: null, sky: { value: null } };
+const AKHIR = `{float kz=JR*kd;vec3 k=mix(gl_FragColor.rgb,kab,1.-exp(-kz*kz))*ex;k=clamp((k*(2.51*k+.03))/(k*(2.43*k+.59)+.14),0.,1.);gl_FragColor.rgb=mix(sqrt(k),k,-.06);}`;
+const UF = 'uniform float lm,kd,ex,nm,wt;uniform vec3 kab,L6[6],bd;uniform vec4 bp,ap;';
+const LAMPU = `vec3 lampuDi(vec3 p,vec3 n){vec3 c=vec3(0.);for(int i=0;i<6;i++){vec3 d=L6[i]-p;float q=dot(d,d);c+=vec3(1.,.62,.30)*(max(dot(n,d)/sqrt(q),0.)*.9+.1)*step(-50.,L6[i].y)*2.6/(1.+q*.045);}return c*lm;}
+vec3 senterDi(vec3 p,vec3 n){vec3 d=p-bp.xyz;float q=dot(d,d),s=sqrt(q);vec3 c=vec3(1.,.94,.82)*smoothstep(.84,.97,dot(d,bd)/s)*(max(dot(n,-d)/s,0.)*.75+.25)*bp.w/(1.+q*.03);vec3 a=ap.xyz-p;q=dot(a,a);return c+vec3(1.,.48,.16)*(max(dot(n,a)/sqrt(q),0.)*.8+.2)*ap.w/(1.+q*.05);}`;
+// Timbul permukaan dari normal map tanpa data tambahan; hanya dihitung kalau nm > 0
+const TIMBUL = 'if(nm>0.){vec3 q0=dFdx(vWp),q1=dFdy(vWp);vec2 a0=dFdx(vMapUv),a1=dFdy(vMapUv);vec3 b1=cross(q1,wN),b0=cross(wN,q0),tT=b1*a0.x+b0*a1.x,tB=b1*a0.y+b0*a1.y;float dt=max(dot(tT,tT),dot(tB,tB));vec2 nx=(texture2D(nmT,vMapUv).xy*2.-1.)*nm;wN=normalize((tT*nx.x+tB*nx.y)*(dt>0.?inversesqrt(dt):0.)+wN*sqrt(max(.05,1.-dot(nx,nx))));normal=normalize((viewMatrix*vec4(wN,0.)).xyz);}';
+// Jalan basah: genangan memantulkan langit yang sudah dipanggang dan sinar lampu jalan
+const GENANG = k => `float gp=texture2D(gen,vWp.xz/31.).b-(1.-wt)*.42,bs=smoothstep(${k},${k}+.07,gp),lb=smoothstep(${k}-.16,${k},gp);outgoingLight*=mix(1.,.7,lb)*mix(1.,.5,bs);if(lb>.01){vec3 vv=normalize(vWp-cameraPosition),rr=reflect(vv,normalize(mix(wN,vec3(0.,1.,0.),bs)));float fr=.06+.94*pow(1.-max(-vv.y,0.),4.);vec3 pt=textureCube(sky,vec3(-rr.x,abs(rr.y),rr.z)).rgb*bs;if(lm>0.)for(int i=0;i<6;i++){vec3 dl=L6[i]-vWp;float ql=dot(dl,dl),sp=max(dot(rr,dl)/sqrt(ql),0.);pt+=vec3(1.,.60,.27)*lm*mix(pow(sp,26.)*.55*lb,pow(sp,300.)*9.+pow(sp,60.)*.9,bs)*smoothstep(3600.,300.,ql);}outgoingLight+=min(pt,vec3(4.))*fr;}`;
+const KB = new Map();
+function kembar(m, jenis) {
+  const id = m.uuid + jenis; let k = KB.get(id); if (k) return k;
+  k = new T.MeshLambertMaterial({ map: m.map, emissiveMap: m.emissiveMap, vertexColors: m.vertexColors, alphaTest: m.alphaTest, side: m.side, transparent: m.transparent, opacity: m.opacity, depthWrite: m.depthWrite, polygonOffset: m.polygonOffset, polygonOffsetFactor: m.polygonOffsetFactor, fog: false, toneMapped: false });
+  k.color = m.color; k.emissive = m.emissive; k.emissiveIntensity = m.emissiveIntensity; k.asli = m;
+  const pola = /cat/.test(m.customProgramCacheKey?.call(m) || '') ? 'cat' : m.vertexColors && !m.map && !m.normalMap && /pow\(vColor/.test(String(m.onBeforeCompile)) ? 'pol' : '';
+  const nmp = m.normalMap && m.map, gk = jenis === 'J' && (/^basah([\d.]+)/.exec(m.customProgramCacheKey?.call(m) || '') || [])[1];
+  k.onBeforeCompile = (q, g) => { m.larik?.(q, 1); if (nmp) q.uniforms.nmT = { value: m.normalMap }; if (pola) m.onBeforeCompile(q, g); for (const u in RU) if (RU[u]) q.uniforms[u] = RU[u];
+    const L = jenis === 'L', J = jenis === 'J';
+    q.vertexShader = q.vertexShader.replace('#include <common>', `#include <common>\n${L ? 'attribute vec4 lamp;varying vec4 vLa;' : ''}varying vec3 vWp;varying float vJr;${J ? '' : 'varying vec3 vNw;'}${L || J ? '' : 'varying vec3 vLi;' + UF + LAMPU}`)
+      .replace('#include <project_vertex>', `#include <project_vertex>\nvec4 wq=vec4(transformed,1.);${J ? '' : 'vec3 wn=objectNormal;'}\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;${J ? '' : 'wn=mat3(instanceMatrix)*wn;'}\n#endif\nvWp=(modelMatrix*wq).xyz;vJr=length(mvPosition.xyz);${J ? '' : 'vNw=normalize(mat3(modelMatrix)*wn);'}${L ? 'vLa=lamp;' : J ? '' : 'vLi=lampuDi(vWp,vNw)+senterDi(vWp,vNw);'}`);
+    q.fragmentShader = q.fragmentShader.replace('#include <common>', `#include <common>\n${L ? 'varying vec4 vLa;' : ''}varying vec3 vWp;varying float vJr;${J ? '' : 'varying vec3 vNw;'}\n#define JR ${J ? 'length(vWp-cameraPosition)' : 'vJr'}\n${UF}${nmp ? 'uniform sampler2D nmT;' : ''}${gk ? 'uniform sampler2D gen;uniform samplerCube sky;' : ''}${L || J ? LAMPU : 'varying vec3 vLi;'}`).replace('#include <normal_fragment_maps>', `vec3 wN=${J ? 'vec3(0.,1.,0.)' : 'vNw'};${nmp ? TIMBUL : m.larik ? m.relief('nm') : ''}`)
+      .replace('#include <opaque_fragment>', (L ? 'vec3 dl=vLa.xyz-vWp;float ql=dot(dl,dl);outgoingLight+=diffuseColor.rgb*(vec3(1.,.62,.30)*vLa.w*lm*(max(dot(wN,dl)/sqrt(ql),0.)*.9+.1)*2.6/(1.+ql*.045)+senterDi(vWp,wN));' : J ? 'outgoingLight+=diffuseColor.rgb*(lampuDi(vWp,wN)+senterDi(vWp,wN));' + (gk ? GENANG(gk) : '') : 'outgoingLight+=diffuseColor.rgb*vLi;') + '\n#include <opaque_fragment>')
+      .replace('#include <tonemapping_fragment>', AKHIR).replace('#include <colorspace_fragment>', ''); };
+  k.customProgramCacheKey = () => 'rg' + jenis + pola + (nmp ? 'n' : '') + (gk || '') + (m.larik ? 'asli' : ''); KB.set(id, k); return k;
+}
+export function tukar(scene, on) { scene.traverse(o => { if (!o.isMesh || Array.isArray(o.material)) return; const m = o.material; if (on ? !m.isMeshStandardMaterial : !m.asli) return; o.material = on ? kembar(m, o.geometry.attributes.lamp ? 'L' : m.datar ? 'J' : 'D') : m.asli; }); }
+export const samakan = () => { for (const k of KB.values()) k.emissiveIntensity = k.asli.emissiveIntensity; };
+// Langit dipanggang sekali ke peta kubus, bukan dihitung awannya tiap bingkai
+export function langit(ren, sky) {
+  const rt = new T.WebGLCubeRenderTarget(384, { type: T.HalfFloatType, generateMipmaps: false }), _ = RU.sky.value = rt.texture, cc = new T.CubeCamera(.1, 900, rt), s = new T.Scene(), b = new T.Mesh(sky.geometry, sky.material); s.add(b);
+  const m = new T.Mesh(sky.geometry, new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, uniforms: { c: { value: rt.texture }, ex: RU.ex }, vertexShader: 'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec3 p;uniform samplerCube c;uniform float ex;void main(){vec3 k=textureCube(c,vec3(-p.x,p.yz)).rgb*ex;k=clamp((k*(2.51*k+.03))/(k*(2.43*k+.59)+.14),0.,1.);gl_FragColor=vec4(mix(sqrt(k),k,-.06),1.);}' }));
+  m.renderOrder = 8; m.visible = false; return { m, panggang() { const t = ren.toneMapping; ren.toneMapping = T.NoToneMapping; cc.update(ren, s); ren.toneMapping = t; } };
+}
+// Sederhanakan bentuk untuk benda jauh: titik yang berdekatan digabung
+export function ringkas(g, sel) { const p = g.attributes.position, c = g.attributes.color, M = new Map(), P = [], C = [], id = new Uint32Array(p.count), n = [], I = [], ix = g.index;
+  for (let i = 0; i < p.count; i++) { const k = Math.round(p.getX(i) / sel) + ',' + Math.round(p.getY(i) / sel) + ',' + Math.round(p.getZ(i) / sel) + ',' + Math.round(c.getX(i) * 3) + Math.round(c.getY(i) * 3) + Math.round(c.getZ(i) * 3); let j = M.get(k); if (j === undefined) { M.set(k, j = n.length); n.push(0); P.push(0, 0, 0); C.push(c.getX(i), c.getY(i), c.getZ(i)); } n[j]++; P[j * 3] += p.getX(i); P[j * 3 + 1] += p.getY(i); P[j * 3 + 2] += p.getZ(i); id[i] = j; }
+  n.forEach((q, j) => { P[j * 3] /= q; P[j * 3 + 1] /= q; P[j * 3 + 2] /= q; }); const ada = new Set(); for (let i = 0; i < ix.count; i += 3) { const a = id[ix.getX(i)], b = id[ix.getX(i + 1)], d = id[ix.getX(i + 2)]; if (a === b || b === d || a === d) continue; const k = [a, b, d].sort((x, y) => x - y).join(); if (ada.has(k)) continue; ada.add(k); I.push(a, b, d); }
+  const o = new T.BufferGeometry(); o.setAttribute('position', new T.Float32BufferAttribute(P, 3)); o.setAttribute('color', new T.Float32BufferAttribute(C, 3)); o.setIndex(I); o.computeVertexNormals(); return o; }

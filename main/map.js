@@ -79,6 +79,8 @@ r('', 3.5, A, '1302,290 1273,368'),
 r('', 3.5, A, '1340,312 1298,425'),
 r('', 1.8, A, '823,650 870,640 905,645 920,660 895,720'),
 r('', 1.8, A, '920,660 940,710 1000,740 1060,748'),
+{ ...r('Gang Lapangan', 3.5, A, '1030,620 1026,634 1018,648'), br: 1 },
+{ ...r('', 3, A, '905,645 921,661 951,671'), br: 1 },
 ];
 ROADS[1].ramai = 1;
 export const TOL = [[205,-60],[240,100],[300,430],[350,830],[375,1100],[405,1500],[425,1790],[458,2160],[472,2320]];
@@ -87,18 +89,20 @@ export const RAWA = [[1215,500],[1250,440],[1330,445],[1417,490],[1417,640],[135
 export const RT = [
 { n: 'RT 01', k: 'Pak Purwanto', x: 557, y: 1354 }, { n: 'RT 02', k: 'Pak Ade', x: 882, y: 1175 }, { n: 'RT 06', k: 'Pak Nurhasan', x: 849, y: 811 },
 { n: 'RT 05', k: 'Pak Heri', x: 622, y: 734 }, { n: 'RT 04', k: 'Pak Pardimin', x: 557, y: 455 }, { n: 'RT 03', k: 'Pak Abdulah', x: 1142, y: 492 } ];
-// Bangunan penting: t jenis, x,y pusat, w,d ukuran meter, a sudut
+// Bangunan penting: t jenis, x,y pusat, w,d ukuran meter, a sudut. 'asli' = ditiru dari bangunan aslinya (asli.js)
 export const LAND = [
-{ t: 'masjid', n: 'Masjid', x: 806, y: 283, w: 22, d: 20, a: -.38 },
+{ t: 'masjid', n: 'Masjid Al-Hidayah', pn: 1, x: 806, y: 283, w: 22, d: 20, a: -.38 },
 { t: 'masjid', n: 'Masjid', x: 691, y: 1716, w: 18, d: 15, a: 3.49 },
 { t: 'masjid', n: 'Musala', x: 728, y: 1364, w: 11, d: 11, a: 2.17 },
-{ t: 'gedung', n: 'KANTOR KELURAHAN', x: 930, y: 318, w: 18, d: 13, a: .15, bdr: 1 },
-{ t: 'gedung', n: 'KLINIK 24 JAM', x: 826, y: 402, w: 30, d: 15, a: .12 },
+{ t: 'asli', m: 'kel', n: 'KELURAHAN JAKAMULYA', x: 929, y: 326, w: 19, d: 12, a: 2.98, jln: 12.7 },
+{ t: 'asli', m: 'klinik', n: 'NADYA MEDICAL CENTER', x: 831, y: 402, w: 27, d: 15, a: -.1 },
 { t: 'gedung', n: 'KLINIK', x: 888, y: 1683, w: 14, d: 10, a: 0 },
 { t: 'sekolah', n: 'SMK NEGERI', x: 484, y: 1305, w: 32, d: 16, a: .33 },
 { t: 'sekolah', n: 'SMK NEGERI', x: 508, y: 1372, w: 28, d: 10, a: .22 },
 { t: 'sekolah', n: 'SD NEGERI', x: 846, y: 1778, w: 18, d: 16, a: -.05 },
-{ t: 'sekolah', n: 'YAYASAN PENDIDIKAN ISLAM', x: 884, y: 265, w: 36, d: 9, a: -.12 },
+{ t: 'asli', m: 'mi', n: 'MI AL-MASTHURIYAH', x: 884, y: 265, w: 36, d: 9, a: -.12 },
+{ t: 'asli', m: 'mts', n: 'MTs AL-MASTHURIYAH', x: 901, y: 331, w: 28, d: 9, a: -1.678 },
+{ t: 'asli', m: 'mts2', n: '', x: 882, y: 319, w: 14, d: 7, a: 2.98, kiri: 18.6, kanan: 11, jln: 10.6 },
 { t: 'gedung', n: 'APOTEK', x: 878, y: 215, w: 13, d: 16, a: -1.57 },
 { t: 'gedung', n: 'MINIMARKET', x: 814, y: 243, w: 9, d: 9, a: 1.57 },
 { t: 'gedung', n: 'RUMAH TAHFIZ', x: 726, y: 968, w: 17, d: 15, a: 1.36 },
@@ -110,4 +114,12 @@ export const LAND = [
 ];
 
 // Nama warga RW 02 dari Pras. Dipakai hanya untuk peran yang baik.
-export const KETUA_RW = 'Pak Asmawi', LINMAS = ['Roji', 'Umar', 'Sutrino', 'Udin', 'Niman'], JAGA = ['Kiki Tukul', 'Bang Irwan', 'Bang Fuady', 'Bang Rony', 'Bang Mastur', 'Bang Mono'], KARTAR = ['Rahmat Tuyot', 'Ivan Caplang', 'Entis', 'Upil Gopal', 'Ade Ikhwal', 'Mulfi Fahrul'], JAGA_RT03 = 'Bang Amak', WARGA = ['Pak Sumadi', 'Pak Surono', 'Pak Suparjo', 'Pak Malih', 'Pak Jalal', 'Haji Ajis', 'Pak Soleh'], LEWAT = 'Bang Empey';
+export const KETUA_RW = 'Pak Asmawi', LINMAS = ['Roji', 'Umar', 'Sutrino', 'Udin', 'Niman'], JAGA = ['Kiki Tukul', 'Bang Irwan', 'Bang Empey', 'Bang Rony', 'Bang Mastur', 'Bang Mono'], KARTAR = ['Rahmat Tuyot', 'Ivan Caplang', 'Entis', 'Upil Gopal', 'Ade Ikhwal', 'Mulfi Fahrul'], JAGA_RT03 = 'Bang Amak', WARGA = ['Pak Sumadi', 'Pak Surono', 'Pak Suparjo', 'Pak Malih', 'Pak Jalal', 'Haji Ajis', 'Pak Soleh'], LEWAT = 'Warga';
+
+// Lapangan Tsunami, di antara RT 03 dan RT 06 (posisi dari Pras; lahan kosong di peta). w,d dalam meter.
+export const LAPANGAN = { n: 'LAPANGAN TSUNAMI', x: 996, y: 672, w: 56, d: 36 };
+
+// Lokasi tawuran di Jl. Cikunir Raya (x,y peta) dan arah jalannya
+export const TAWUR = { x: 787, y: 408, dx: -.037, dz: .999 };
+// Titik kedua: Cikunir Raya di antara RT 01 dan RT 02
+export const TAWUR2 = { x: 725, y: 1228, dx: 0, dz: 1 };

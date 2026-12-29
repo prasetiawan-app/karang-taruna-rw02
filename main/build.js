@@ -8,7 +8,7 @@ const speck = (g, x, y, w, h, n, a, cols) => { for (let i = 0; i < n; i++) { g.g
 const tex = (c, srgb, rep) => { const t = new T.CanvasTexture(c); if (srgb) t.colorSpace = T.SRGBColorSpace; if (rep) t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 4; return t; };
 
 export const glowTex = () => tex(cv(128, 128, g => { const q = g.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, 'rgba(255,255,255,1)'); q.addColorStop(.12, 'rgba(255,255,255,.75)'); q.addColorStop(.35, 'rgba(255,255,255,.2)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 128, 128); }), 1);
-export const signTex = (t, bg, fg, w = 512, h = 96) => tex(cv(w, h, g => { g.fillStyle = bg; g.fillRect(0, 0, w, h); g.strokeStyle = fg; g.lineWidth = 4; g.strokeRect(6, 6, w - 12, h - 12); g.fillStyle = fg; let s = 54; do g.font = `700 ${s -= 2}px Barlow, Arial, sans-serif`; while (g.measureText(t).width > w - 44); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, w / 2, h / 2 + 2); }), 1);
+export const signTex = (t, bg, fg, w = 512, h = 96, polos = t[0] === '~') => tex(cv(w, h, g => { if (polos) t = t.slice(1); g.fillStyle = bg; g.fillRect(0, 0, w, h); g.strokeStyle = fg; g.lineWidth = 4; polos || g.strokeRect(6, 6, w - 12, h - 12); g.fillStyle = fg; let s = 54; do g.font = `700 ${s -= 2}px Barlow, Arial, sans-serif`; while (g.measureText(t).width > w - 44); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, w / 2, h / 2 + 2); }), 1);
 
 // Atlas fasad 4x4
 export const CELL = { frontLit: 0, frontDark: 1, side: 2, roof: 3, plain: 4, upLit: 5, upDark: 6, shutter: 7, shop: 8, zinc: 9, tile: 10, fence: 11, wood: 12, school: 13, mosque: 14, white: 15 };
