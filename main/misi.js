@@ -1,9 +1,9 @@
 // Bab 1 Karang Taruna RW 02. Misi ronda mesinnya ada di game.js; misi Bab 1 lain di sini, Bab 2 sampai 4 di bab.js.
 import * as T from 'three';
-import * as K from './build.js';
-import { buat, pose, pegang } from './orang.js';
-import { geoDari, catMat } from './lalin.js';
-import { misiBab } from './bab.js';
+import * as K from './build.js?v=5e1b35f3';
+import { buat, pose, pegang } from './orang.js?v=5e1b35f3';
+import { geoDari, catMat } from './lalin.js?v=5e1b35f3';
+import { misiBab } from './bab.js?v=5e1b35f3';
 const { sin, cos, hypot, atan2, PI, min, max, abs, floor, random, round } = Math, wrap = a => atan2(sin(a), cos(a)), pick = a => a[random() * a.length | 0], acak = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]]; } return a; }, rp = n => 'Rp' + n.toLocaleString('id-ID');
 export const MISI = [
   { id: 'bakti', bab: 0, ik: 'sapu', n: 'Kerja bakti', w: 'Minggu, 07.00', s: 'pagi', d: 'Bersihin sampah, daun, dan got di RT lu bareng warga.', c: '#2b7a4b', buka: (n, r, k) => [`Minggu pagi di ${r}.`, `${k}, Ketua ${r}: “${n}, hari ini kita kerja bakti. Pukul kentongan biar warga pada keluar.”`], lanjut: 'Sampahnya udah kekumpul. Tapi sorenya, ada yang ambil jalan pintas: dibakar.' },

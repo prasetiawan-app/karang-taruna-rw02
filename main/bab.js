@@ -1,8 +1,8 @@
 // Lapangan Tsunami dan misi Bab 2 (Ramadan), Bab 3 (Hajatan), Bab 4 (17-an)
 import * as T from 'three';
-import * as K from './build.js';
-import { karungBaru, karungIkut, pegang } from './orang.js';
-import { M, OX, OY, LAND, TAWUR, TAWUR2 } from './map.js';
+import * as K from './build.js?v=5e1b35f3';
+import { karungBaru, karungIkut, pegang } from './orang.js?v=5e1b35f3';
+import { M, OX, OY, LAND, TAWUR, TAWUR2 } from './map.js?v=5e1b35f3';
 const { sin, cos, hypot, atan2, PI, min, max, abs, floor, random, round } = Math, clamp = (v, a, b) => max(a, min(b, v));
 const cyl = (a, b, h, n = 10) => new T.CylinderGeometry(a, b, h, n), PIPA = '#eef0ee';
 

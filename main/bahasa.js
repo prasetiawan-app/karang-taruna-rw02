@@ -1,5 +1,5 @@
 // Pilihan bahasa dan grafis. Naskah asli bahasa Indonesia; bahasa Inggris dipasang di lapisan tampilan.
-import { EN } from './kamus.js';
+import { EN } from './kamus.js?v=5e1b35f3';
 const baca = k => { try { return JSON.parse(localStorage.getItem('rojali-' + k)); } catch { return null; } }, tulis = (k, v) => { try { localStorage.setItem('rojali-' + k, JSON.stringify(v)); } catch { } };
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const TEPAT = new Map(Object.entries(EN)), POLA = [];

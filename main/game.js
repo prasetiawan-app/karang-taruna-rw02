@@ -1,15 +1,15 @@
 import * as T from 'three';
-import { M, OX, OY, ROADS, TOL, RAWA, RT, LAND, KETUA_RW, LINMAS, JAGA, KARTAR, JAGA_RT03, WARGA, LEWAT, LAPANGAN } from './map.js';
-import * as K from './build.js';
-import { biner, muat, buat, pegang, pose, patchMat } from './orang.js';
-import { lalin as buatLalin, geoDari, CAT } from './lalin.js';
-import { partikel } from './api.js';
-import { efek } from './efek.js';
-import { misi as buatMisi, MISI, BAB } from './misi.js';
-import { lapangan } from './bab.js';
-import { asli, semak, siapAsli } from './asli.js';
-import { tr, segar as segarOpsi } from './bahasa.js';
-import { RU, tukar, samakan, langit } from './ringan.js';
+import { M, OX, OY, ROADS, TOL, RAWA, RT, LAND, KETUA_RW, LINMAS, JAGA, KARTAR, JAGA_RT03, WARGA, LEWAT, LAPANGAN } from './map.js?v=5e1b35f3';
+import * as K from './build.js?v=5e1b35f3';
+import { biner, muat, buat, pegang, pose, patchMat } from './orang.js?v=5e1b35f3';
+import { lalin as buatLalin, geoDari, CAT } from './lalin.js?v=5e1b35f3';
+import { partikel } from './api.js?v=5e1b35f3';
+import { efek } from './efek.js?v=5e1b35f3';
+import { misi as buatMisi, MISI, BAB } from './misi.js?v=5e1b35f3';
+import { lapangan } from './bab.js?v=5e1b35f3';
+import { asli, semak, siapAsli } from './asli.js?v=5e1b35f3';
+import { tr, segar as segarOpsi } from './bahasa.js?v=5e1b35f3';
+import { RU, tukar, samakan, langit } from './ringan.js?v=5e1b35f3';
 const $ = i => document.getElementById(i), { sin, cos, hypot, atan2, PI, min, max, abs, floor, random } = Math;
 const R = K.rng(2024), wx = x => (x - OX) * M, wz = y => (y - OY) * M, wrap = a => atan2(sin(a), cos(a)), pick = a => a[random() * a.length | 0], clamp = (v, a, b) => max(a, min(b, v));
 const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem('rojali-' + k)); localStorage.setItem('rojali-' + k, JSON.stringify(v)); } catch { return null; } };
@@ -19,14 +19,14 @@ const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStor
 const AWAL = (() => { const s = window.__gpu, sen = matchMedia('(pointer: coarse)').matches, a = +(s.match(/Adreno[^\d]*(\d{3})/i) || [])[1] || 0, ma = +(s.match(/Mali-G(\d{2,3})/i) || [])[1] || 0; if (/swiftshader|llvmpipe|software/i.test(s)) return 0; if (a) return a >= 730 ? 1 : 0; if (ma) return ma >= 710 || ma === 78 ? 1 : 0; if (/Apple|Immortalis|Xclipse 9/i.test(s)) return 1; return sen ? 0 : (navigator.deviceMemory || 8) >= 8 ? 2 : 1; })();
 /* ---------- Muat aset ---------- */
 let nl = 0; const NL = 47, maju = () => { nl++; $('start').textContent = `Menyiapkan kampung… ${min(99, Math.round(nl / NL * 100))}%`; }, tl = new T.TextureLoader();
-const img = (f, srgb, rep) => new Promise((ok, no) => tl.load(new URL('a/' + f, import.meta.url).href, t => { if (srgb) t.colorSpace = T.SRGBColorSpace; if (rep) t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = AWAL > 1 ? 8 : 2; maju(); ok(t); }, undefined, no));
+const img = (f, srgb, rep) => new Promise((ok, no) => tl.load(new URL('a/' + f + '?v=5e1b35f3', import.meta.url).href, t => { if (srgb) t.colorSpace = T.SRGBColorSpace; if (rep) t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = AWAL > 1 ? 8 : 2; maju(); ok(t); }, undefined, no));
 const orang = n => muat(n, maju).then(d => (maju(), d));
 let DO, TX; try {
-  const [prt, rwc, rwl, ibu, bapak, dkm, mobil, ro, ha, k1, k2, ma, smp, smaC, smaL, ...t] = await Promise.all([orang('pakrt'), img('pakrw_c.jpg', 1), biner(new URL('a/pakrw.json', import.meta.url)), orang('ibu'), orang('bapak'), img('damkar_c.jpg', 1), fetch(new URL('a/mobil.json', import.meta.url)).then(r => r.json()).then(j => { const o = {}; for (const k in j) { const q = atob(j[k]), a = new Uint8Array(q.length); for (let i = 0; i < a.length; i++) a[i] = q.charCodeAt(i); o[k] = a.buffer; } maju(); return o; }), orang('fuad'), orang('hansip'), orang('kt1'), orang('kt2'), orang('maling'), orang('smp'), img('sma_c.jpg', 1), biner(new URL('a/sma.json', import.meta.url)), img('rumah_c.jpg', 1), img('rumah_n.jpg'), img('rumah_e.jpg', 1), img('masjid_c.jpg', 1), img('masjid_n.jpg'), img('masjid_e.jpg', 1), img('aspal_c.jpg', 1, 1), img('aspal_n.jpg', 0, 1), img('paving_c.jpg', 1, 1), img('paving_n.jpg', 0, 1), img('tanah_c.jpg', 1, 1), img('tanah_n.jpg', 0, 1), img('genang.jpg', 0, 1), img('daun.webp', 1), img('paving_h.jpg', 0, 1), biner(new URL('a/motor.json', import.meta.url))]);
+  const [prt, rwc, rwl, ibu, bapak, dkm, mobil, ro, ha, k1, k2, ma, smp, smaC, smaL, ...t] = await Promise.all([orang('pakrt'), img('pakrw_c.jpg', 1), biner(new URL('a/pakrw.json' + '?v=5e1b35f3', import.meta.url)), orang('ibu'), orang('bapak'), img('damkar_c.jpg', 1), fetch(new URL('a/mobil.json' + '?v=5e1b35f3', import.meta.url)).then(r => r.json()).then(j => { const o = {}; for (const k in j) { const q = atob(j[k]), a = new Uint8Array(q.length); for (let i = 0; i < a.length; i++) a[i] = q.charCodeAt(i); o[k] = a.buffer; } maju(); return o; }), orang('fuad'), orang('hansip'), orang('kt1'), orang('kt2'), orang('maling'), orang('smp'), img('sma_c.jpg', 1), biner(new URL('a/sma.json' + '?v=5e1b35f3', import.meta.url)), img('rumah_c.jpg', 1), img('rumah_n.jpg'), img('rumah_e.jpg', 1), img('masjid_c.jpg', 1), img('masjid_n.jpg'), img('masjid_e.jpg', 1), img('aspal_c.jpg', 1, 1), img('aspal_n.jpg', 0, 1), img('paving_c.jpg', 1, 1), img('paving_n.jpg', 0, 1), img('tanah_c.jpg', 1, 1), img('tanah_n.jpg', 0, 1), img('genang.jpg', 0, 1), img('daun.webp', 1), img('paving_h.jpg', 0, 1), biner(new URL('a/motor.json' + '?v=5e1b35f3', import.meta.url))]);
   const dm = { ...ha, m: ha.m.clone(), lm: ha.lm }; dm.m.map = dkm; patchMat(dm.m); dkm.anisotropy = 4; const rw = { ...prt, m: prt.m.clone(), lm: prt.lm.clone() }; rw.m.map = rwc; patchMat(rw.m); rwc.anisotropy = 4; rw.lm.onBeforeCompile = prt.lm.onBeforeCompile; rw.l = prt.l.clone(); rw.l.setAttribute('color', new T.BufferAttribute(new Uint8Array(rwl), 3, true)); const sma = { ...smp, m: smp.m.clone(), lm: smp.lm.clone() }; sma.m.map = smaC; patchMat(sma.m); smaC.anisotropy = 4; sma.lm.onBeforeCompile = smp.lm.onBeforeCompile; sma.l = smp.l.clone(); sma.l.setAttribute('color', new T.BufferAttribute(new Uint8Array(smaL), 3, true)); DO = { smp, sma, rt: prt, rw, ro, ha, kt: [k1, k2], ma, ibu, bapak, dm, mobil }; TX = Object.fromEntries(['rc', 'rn', 're', 'mc', 'mn', 'me', 'ac', 'an', 'pc', 'pn', 'tc', 'tn', 'gen', 'daun', 'ph', 'motor'].map((k, i) => [k, t[i]])); maju();
 } catch (e) { $('start').textContent = 'Gagal memuat. Cek koneksi, lalu muat ulang.'; throw e; }
 
-let AS; try { AS = await siapAsli(f => new URL('a/' + f, import.meta.url).href); } catch (e) { $('start').textContent = 'Gagal memuat. Cek koneksi, lalu muat ulang.'; throw e; }
+let AS; try { AS = await siapAsli(f => new URL('a/' + f + '?v=5e1b35f3', import.meta.url).href); } catch (e) { $('start').textContent = 'Gagal memuat. Cek koneksi, lalu muat ulang.'; throw e; }
 /* ---------- Jalan & graf ---------- */
 const roads = ROADS.map(r => { let p = r.p.map(q => [wx(q[0]), wz(q[1])]); const o = [p[0]]; for (let i = 1; i < p.length - 1; i++) { const [a, b, c] = [p[i - 1], p[i], p[i + 1]], la = hypot(b[0] - a[0], b[1] - a[1]), lc = hypot(c[0] - b[0], c[1] - b[1]), da = min(3.5, la / 3) / la, dc = min(3.5, lc / 3) / lc; const s = [b[0] + (a[0] - b[0]) * da, b[1] + (a[1] - b[1]) * da], e = [b[0] + (c[0] - b[0]) * dc, b[1] + (c[1] - b[1]) * dc]; o.push(s, [(s[0] + 2 * b[0] + e[0]) / 4, (s[1] + 2 * b[1] + e[1]) / 4], e); } o.push(p[p.length - 1]); return { ...r, q: o }; });
 const segs = [], SG = new Map(), GC = 24, key = (x, z) => floor(x / GC) + ',' + floor(z / GC);

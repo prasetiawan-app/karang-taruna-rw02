@@ -1,7 +1,7 @@
 // Bangunan penting yang ditiru dari bentuk aslinya: MI & MTs Al-Masthuriyah, kelurahan, Nadya Medical Center.
 // Hanya bentuk dan warnanya yang ditiru; tidak ada foto dari peta yang dipakai.
 import * as T from 'three';
-import { B, rng } from './build.js';
+import { B, rng } from './build.js?v=5e1b35f3';
 /* ---------- Bahan: larik tekstur berulang + relief + cahaya panggang + ruangan di balik kaca ---------- */
 // Lapisan: 0 tembok, 1 keramik dinding, 2 lantai, 3 genteng, 4 beton, 5 kisi kayu, 6 pintu, 7 cat halus, 8 kaca, 9 kaca berteralis
 const LAP = { 0: 6, 3: 3, 4: 0, 5: 8, 6: 8, 9: 5, 10: 2, 12: 5, 16: 4, 17: 1, 18: 9 };

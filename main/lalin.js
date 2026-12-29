@@ -1,6 +1,6 @@
 // Lalu lintas Jl. Cikunir Raya dan Jl. RH. Umar. Kendaraan jalan di lajur kiri, saling jaga jarak, dan mengerem untuk orang.
 import * as T from 'three';
-import { ringkas } from './ringan.js';
+import { ringkas } from './ringan.js?v=5e1b35f3';
 const { sin, cos, hypot, atan2, PI, min, max, abs, floor, random } = Math, wrap = a => atan2(sin(a), cos(a)), pick = a => a[random() * a.length | 0];
 const WARNA = { motor: ['#c8201c', '#1c1e21', '#e8e8e8', '#1d4f9c', '#5c6166'], mpv: ['#f2f3f3', '#c9cdd0', '#2a2d31', '#7c1f22', '#8a8f94', '#24405f'], angkot: ['#2f8fd0', '#d8452e', '#2f8f55'], pikap: ['#f0f0ee', '#2b2f34', '#39556e'], truk: ['#d9a21f', '#2f6ea8', '#c23a2a', '#4e7f52'] };
 const UK = { motor: [1.95, .75], mpv: [4.35, 1.75], angkot: [3.85, 1.65], pikap: [4.4, 1.7], truk: [6.6, 2.15], damkar: [6.6, 2.2] }, LMP = { motor: [0, .98, .6, .8, -1], mpv: [.63, .71, 2.16, .92, -2.2], angkot: [.58, .71, 1.88, .78, -1.95], pikap: [.6, .69, 2.1, .69, -2.28], truk: [.75, .91, 3.05, .62, -3.42] };
